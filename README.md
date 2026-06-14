@@ -74,7 +74,7 @@ transactions into customer value categories and generating additional analytics
 from those classifications.
 
 For Phase 4, I added a derived field called `customer_value` that classifies
-sales as low, medium, or high based on the total sale amount.
+transactions as low, medium, or high based on the final transaction total.
 
 For Phase 5, I stored the new field in DuckDB and added a summary query that
 counts transactions by customer value category.
@@ -85,10 +85,13 @@ The `customer_value` field classifies transactions as:
 - medium ($100-$249.99)
 - high ($250+)
 
+These categories help identify spending patterns and summarize customer purchase
+behavior across the stream.
+
 Custom files include:
 
 - [derived_fields_kjleopold.py](src/streaming/data_engineering/derived_fields_kjleopold.py)
-  - Adds the customer_value derived field.
+  - Adds the `customer_value` derived field.
 
 - [storage_kjleopold.py](src/streaming/storage/storage_kjleopold.py)
   - Adds DuckDB analytics by customer value category.
@@ -127,9 +130,8 @@ Consumer executed successfully!
 A new file `project.log` will appear in the root project folder
 and processed data will appear in `data/output/`.
 
-You should also see sales records stored in DuckDB, a generated sales chart,
-and analytics summarizing transactions by customer value category (low,
-medium, and high).
+You should also see sales records stored in DuckDB, a generated sales chart, and
+analytics summarizing the number of low, medium, and high value transactions.
 
 ## Sample Output
 
